@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>链霉菌发酵优化指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="scanline"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <span class="header-tag">SOP</span>
+      <span class="header-tag">v1.0</span>
+    </div>
+    <div class="header-title">
+      <h1>链霉菌发酵优化</h1>
+      <p class="subtitle">Streptomyces Fermentation Optimisation Pipeline</p>
+    </div>
+    <div class="header-right">
+      <span class="header-tag">非遗传改造</span>
+      <span class="header-tag">系统性</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="layout">
+
+    <!-- Left: Pipeline -->
+    <section class="pipeline-section">
+      <div class="pipeline-label">优化流程</div>
+      <div class="pipeline" id="pipeline">
+
+        <div class="phase-block">
+          <div class="phase-label">准备</div>
+          <div class="pipeline-node node-gray" data-node="stability" onclick="selectNode(this)">
+            <div class="node-num">01</div>
+            <div class="node-body">
+              <div class="node-title">菌株选择与稳定性验证</div>
+              <div class="node-sub">传代测试 · CV &lt; 20%</div>
+            </div>
+            <div class="node-arrow">▶</div>
+          </div>
+          <div class="connector"></div>
+          <div class="pipeline-node node-teal" data-node="seed_media" onclick="selectNode(this)">
+            <div class="node-num">02</div>
+            <div class="node-body">
+              <div class="node-title">种子培养基选择</div>
+              <div class="node-sub">TSB / TSBY · 孢子或菌丝接种</div>
+            </div>
+            <div class="node-arrow">▶</div>
+          </div>
+          <div class="connector"></div>
+          <div class="pipeline-node node-teal" data-node="inoculation" onclick="selectNode(this)">
+            <div class="node-num">03</div>
+            <div class="node-body">
+              <div class="node-title">接种比例矩阵</div>
+              <div class="node-sub">梯度稀释 · OD₆₀₀ 监测生长</div>
+            </div>
+            <div class="node-arrow">▶</div>
+          </div>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-label">筛选</div>
+          <div class="parallel-row">
+            <div class="pipeline-node node-purple parallel" data-node="timecourse" onclick="selectNode(this)">
+              <div class="node-num">04a</div>
+              <div class="node-body">
+                <div class="node-title">时间轴建立</div>
+                <div class="node-sub">生长曲线 + 产物累积</div>
+              </div>
+              <div class="node-arrow">▶</div>
+            </div>
+            <div class="parallel-divider">并行</div>
+            <div class="pipeline-node node-purple parallel" data-node="cn_screen" onclick="selectNode(this)">
+              <div class="node-num">04b</div>
+              <div class="node-body">
+                <div class="node-title">碳氮源单因素筛选</div>
+                <div class="node-sub">葡萄糖/甘油/蔗糖</div>
+              </div>
+              <div class="node-arrow">▶</div>
+            </div>
+          </div>
+          <div class="connector"></div>
+          <div class="pipeline-node node-purple" data-node="media_opt" onclick="selectNode(this)">
+            <div class="node-num">05</div>
+            <div class="node-body">
+              <div class="node-title">生产培养基组分优化</div>
+              <div class="node-sub">磷酸盐浓度 · 微量元素 · 渗透压</div>
+            </div>
+            <div class="node-arrow">▶</div>
+          </div>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-label">优化</div>
+          <div class="parallel-row">
+            <div class="pipeline-node node-amber parallel" data-node="physical" onclick="selectNode(this)">
+              <div class="node-num">06a</div>
+              <div class="node-body">
+                <div class="node-title">物理参数优化</div>
+                <div class="node-sub">转速 · 装液量 · 温度</div>
+              </div>
+              <div class="node-arrow">▶</div>
+            </div>
+            <div class="parallel-divider">并行</div>
+            <div class="pipeline-node node-amber parallel" data-node="inducer" onclick="selectNode(this)">
+              <div class="node-num">06b</div>
+              <div class="node-body">
+                <div class="node-title">诱导因子与前体补充</div>
+                <div class="node-sub">GlcNAc · 丁内酯 · 前体</div>
+              </div>
+              <div class="node-arrow">▶</div>
+            </div>
+          </div>
+          <div class="connector"></div>
+          <div class="pipeline-node node-coral" data-node="batch_shake" onclick="selectNode(this)">
+            <div class="node-num">07</div>
+            <div class="node-body">
+              <div class="node-title">批量摇瓶发酵验证</div>
+              <div class="node-sub">正交/响应面设计 · 重现性确认</div>
+            </div>
+            <div class="node-arrow">▶</div>
+          </div>
+        </div>
+
+        <div class="phase-block">
+          <div class="phase-label">放大</div>
+          <div class="decision-node" data-node="decision" onclick="selectNode(this)">
+            <div class="decision-inner">
+              <div class="node-title">产量达标？重现性 &gt; 80%？</div>
+            </div>
+            <div class="decision-feedback">否 → 返回步骤05</div>
+          </div>
+          <div class="connector"></div>
+          <div class="pipeline-node node-coral" data-node="fermenter" onclick="selectNode(this)">
+            <div class="node-num">08</div>
+            <div class="node-body">
+              <div class="node-title">小型发酵罐放大</div>
+              <div class="node-sub">DO/pH控制 · 补料策略 · 搅拌气流</div>
+            </div>
+            <div class="node-arrow">▶</div>
+          </div>
+          <div class="connector"></div>
+          <div class="pipeline-node node-gray" data-node="lcms" onclick="selectNode(this)">
+            <div class="node-num">09</div>
+            <div class="node-body">
+              <div class="node-title">LC-MS 代谢产物追踪与定量</div>
+              <div class="node-sub">取样节点 · 目标化合物定量</div>
+            </div>
+            <div class="node-arrow">▶</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Right: Detail panel -->
+    <section class="detail-section" id="detail-section">
+      <div class="detail-placeholder" id="detail-placeholder">
+        <div class="placeholder-icon">◈</div>
+        <p>点击左侧任意节点</p>
+        <p class="placeholder-sub">AI 将实时生成该步骤的详细操作指南</p>
+      </div>
+      <div class="detail-content" id="detail-content" style="display:none">
+        <div class="detail-header">
+          <span class="detail-tag" id="detail-tag"></span>
+          <h2 id="detail-title"></h2>
+        </div>
+        <div class="detail-body" id="detail-body"></div>
+        <div class="detail-footer">
+          <button class="btn-regenerate" onclick="regenerate()">↺ 重新生成</button>
+          <span class="generating-hint" id="generating-hint"></span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <span>链霉菌发酵优化指南 · 非遗传改造路线 · 系统性条件优化</span>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
